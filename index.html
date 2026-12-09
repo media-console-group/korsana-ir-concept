@@ -206,7 +206,7 @@ sup.fn.sep{margin-left:0} sup.fn.sep::before{content:",";color:inherit;margin-ri
 .proofs b{display:block;font-family:var(--serif);font-weight:800;font-size:1.4rem;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
 .hero-field{justify-content:flex-end}
 .hero-field .field-in{padding-bottom:clamp(0px,4vw,40px)}
-.tiles{position:absolute;right:-6%;top:-8%;width:min(64%,440px);height:auto;max-width:none;opacity:.9}
+.tiles{position:absolute;right:0;top:0;width:min(64%,440px);height:auto;max-width:none;opacity:.9}
 .tiles path{transition:transform .4s var(--ease)}
 .t1{fill:var(--accent)} .t2{fill:oklch(0.56 0.09 232.3)} .t3{fill:var(--deep)} .t4{fill:var(--pale)}
 @keyframes tile-open{0%,18%{transform:translate(0,0)} 50%,68%{transform:var(--open)} 100%{transform:translate(0,0)}}
@@ -360,7 +360,7 @@ footer{background:var(--deep-2)}
   .split.flip > .half:first-child{order:0}
   .half{padding:clamp(48px,10vw,72px) 22px}
   .hero-field{min-height:340px}
-  .tiles{width:min(44%,190px);right:-3%;top:-5%}
+  .tiles{width:min(44%,190px)}
   .hero-field .field-in{padding-top:120px}
   .pg-head .stages{display:none}
   .mol{min-height:300px;padding:40px 22px 70px}
@@ -493,7 +493,7 @@ footer{background:var(--deep-2)}
     </div>
   </div>
   <div class="half field-blue hero-field">
-    <svg id="hero-motif" class="tiles" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <svg id="hero-motif" class="tiles" viewBox="-3.5 6 40 40" aria-hidden="true" focusable="false">
       <path class="motif-tile t1" d="M26.2 18.75C30.45 19.28 34.78 19.39 39.14 19.12V4.85C39.14 2.45 37.2 .53 34.84 .53H32.15L12.91 15.89C17.38 17.25 21.82 18.21 26.23 18.75Z"/>
       <path class="motif-tile t2" d="M26.92 .53H4.65C2.26 .53 .35 2.45 .35 4.85V21.73L26.92 .53Z"/>
       <path class="motif-tile t3" d="M31.49 22.08C28.14 21.92 24.84 21.55 21.63 20.99C20.67 24.64 19.53 28.53 18.2 32.67C17.48 34.88 16.74 37.15 15.94 39.47H34.86C37.25 39.47 39.17 37.52 39.17 35.15V22.05C36.56 22.19 34.01 22.19 31.49 22.05Z"/>

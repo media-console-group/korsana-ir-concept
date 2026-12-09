@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Korsana Biosciences, Inc. (Nasdaq: KRSA) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Korsana Biosciences (Nasdaq: KRSA) investor relations page. Not affiliated with Korsana Biosciences, Inc.; the official IR site is https://investors.korsana.com/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&amp;family=Montserrat:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#13678a,#45c5af" --strategy committed (strategy logged as full-palette: four real hues in roles) --fonts "Red Hat Display|Montserrat|Martian Mono"
+     Hand overrides (real hues only, no new family): --accent = the real turquoise #45c5af (fills only);
+     --accent-ink = the real Korsana blue #13678a (L .484, white on it >= 4.5, checked by palette --check);
+     --deep = the real dark blue #103140 (logo fill 18x, --wp--preset--color--dk-blue). */
+  --H: 232.3; --Hn: 232.3;
+  --accent:        oklch(0.748 0.116 179.3); /* real turquoise #45c5af: FILLS on light; motif strokes on dark */
+  --accent-lo:     oklch(0.748 0.116 179.3 / 0.14);
+  --accent-lt:     oklch(0.86 0.093 179.3);  /* turquoise ON dark surfaces */
+  --accent-ink:    oklch(0.484 0.093 232.3); /* real blue #13678a: TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.081 232.3);  /* hover */
+  --blue:          oklch(0.484 0.093 232.3); /* committed field colour (hero field, investor band) */
+  --pale:         oklch(0.825 0.051 212.1); /* real pale blue #a0cfd9 (fourth logo tile): tint washes, fills on dark */
+  --slate:        oklch(0.351 0.039 253.1); /* real #2c3c4f (third logo tile): drawing fills only */
+  --sky:           oklch(0.86 0.083 232.3);  /* blue tint for text on dark */
+  --ink:           oklch(0.26 0.030 232.3);
+  --deep:          oklch(0.296 0.047 231);   /* real #103140 */
+  --deep-2:        oklch(0.22 0.036 232.3);
+  --paper:         oklch(0.99 0.004 232.3);
+  --card:          oklch(0.996 0.002 232.3);
+  --tint:          oklch(0.965 0.020 232.3);
+  --tint-2:        oklch(0.91 0.035 232.3);
+  --text:          oklch(0.31 0.012 232.3);
+  --text-mid:      oklch(0.47 0.014 232.3);
+  --line:          oklch(0.30 0.010 232.3 / 0.13);
+  --line-d:        oklch(0.98 0.011 232.3 / 0.14);
+  --sheet-edge:    oklch(0.40 0.081 232.3 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.011 232.3 / 0.05);
+  --serif:         'Red Hat Display', system-ui, sans-serif;
+  --sans:          'Montserrat', system-ui, sans-serif;
+  --mono:          'Martian Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:363px){.nav-tick{display:none}}
+/* mc:layer */
+/* ===== Korsana visible layer: magazine-grid, full-palette from the four-tile mark ===== */
+:root{ --band-pad:clamp(64px,8vw,104px); --seam-gap:clamp(28px,4vw,64px); --field-ink:oklch(0.296 0.047 231); }
+h1,h2{font-weight:800;letter-spacing:-.022em;line-height:1.04}
+h1{font-size:clamp(2.4rem,4.6vw,3.9rem)} h2{font-size:clamp(1.75rem,3.1vw,2.6rem)}
+h3{font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--text)}
+section{padding:var(--band-pad) 0}
+sup.fn{font:500 .58em/0 var(--mono);vertical-align:super;margin-left:1px}
+sup.fn a{color:var(--accent-ink);text-decoration:none;padding:0 1px}
+sup.fn a:hover{text-decoration:underline}
+sup.fn.sep{margin-left:0} sup.fn.sep::before{content:",";color:inherit;margin-right:1px}
+.sec-dark sup.fn a{color:var(--accent-lt)} .field-blue sup.fn a{color:#fff}
+.field-turq sup.fn a,.field-pale sup.fn a{color:var(--field-ink)}
+.site-nav .brand img{height:36px;width:auto}
+
+/* ---- splits: one 50/50 seam, text on the wrap edge, fields never set band height ---- */
+.split{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:clip}
+.split.flip > .half:first-child{order:2}
+.half{position:relative;padding:var(--band-pad) var(--seam-gap);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.half-in{position:relative;z-index:1;width:100%}
+.half p + p{margin-top:16px}
+.half h2{margin-bottom:18px}
+@media (min-width:901px){
+  .split:not(.flip) > .half:first-child,.split.flip > .half:last-child{padding-left:max(22px, calc(100% - var(--wrap)/2));padding-right:var(--seam-gap)}
+  .split:not(.flip) > .half:last-child,.split.flip > .half:first-child{padding-left:var(--seam-gap);padding-right:max(22px, calc(100% - var(--wrap)/2))}
+}
+
+/* ---- colour fields (real hues): blue #13678a, turquoise #45c5af, pale #a0cfd9 ---- */
+.field-blue{background-color:var(--blue);color:#fff}
+.field-blue .field-label,.field-blue .field-rule,.field-blue .contact{color:#fff}
+.field-turq{background-color:var(--accent);color:var(--field-ink)}
+.field-pale{background-color:var(--pale);color:var(--field-ink)}
+.field-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.mega{font-family:var(--serif);font-weight:900;font-size:clamp(4rem,9.4vw,8.4rem);line-height:.92;letter-spacing:-.045em;max-width:none}
+.mega sup.fn{font-size:.16em;vertical-align:top;margin-left:6px}
+.field-rule{margin-top:22px;padding-top:18px;border-top:2px solid currentColor;font-size:1.02rem;max-width:30ch}
+.field-turq .field-rule{border-top-color:var(--field-ink)}
+
+/* ---- hero ---- */
+.hero .half-in{max-width:none}
+.hero h1{margin-bottom:20px}
+.hero .eyebrow{color:var(--accent-ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.proofs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--tint-2)}
+.proofs li{padding:16px 16px 0 0;font-size:.84rem;line-height:1.45;color:var(--text-mid)}
+.proofs li + li{padding-left:16px;border-left:1px solid var(--tint-2)}
+.proofs b{display:block;font-family:var(--serif);font-weight:800;font-size:1.4rem;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
+.hero-field{justify-content:flex-end}
+.hero-field .field-in{padding-bottom:clamp(0px,4vw,40px)}
+.tiles{position:absolute;right:-6%;top:-8%;width:min(64%,440px);height:auto;max-width:none;opacity:.9}
+.tiles path{transition:transform .4s var(--ease)}
+.t1{fill:var(--accent)} .t2{fill:oklch(0.56 0.09 232.3)} .t3{fill:var(--deep)} .t4{fill:var(--pale)}
+@keyframes tile-open{0%,18%{transform:translate(0,0)} 50%,68%{transform:var(--open)} 100%{transform:translate(0,0)}}
+.motif-tile{animation:tile-open 9s var(--ease) infinite}
+.t1{--open:translate(1.2px,-1.1px)} .t2{--open:translate(-1.2px,-1.2px);animation-delay:-.4s} .t3{--open:translate(1.1px,1.3px);animation-delay:-.8s} .t4{--open:translate(-1.2px,1.2px);animation-delay:-1.2s}
+#hero-motif.paused .motif-tile,#crossing.paused [class*="motif"]{animation-play-state:paused}
+
+/* ---- KRSA-028 ---- */
+.mol{margin:0;align-items:center;justify-content:center}
+.mol img{width:min(82%,440px);height:auto;filter:drop-shadow(0 18px 30px oklch(0.296 0.047 231/.18))}
+.mol figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px max(22px,calc(100% - var(--wrap)/2)) 16px var(--seam-gap);font-family:var(--mono);font-size:.66rem;line-height:1.5;letter-spacing:.02em;color:var(--field-ink);background:linear-gradient(to top,oklch(0.86 0.04 212/.95),oklch(0.86 0.04 212/0))}
+.split.flip .mol figcaption{padding-left:max(22px,calc(100% - var(--wrap)/2));padding-right:var(--seam-gap)}
+.feats{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.feats li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.feats .no{font-family:var(--mono);font-size:.78rem;color:var(--accent-ink);padding-top:4px}
+.feats .no::after{content:'';display:block;width:22px;height:3px;border-radius:2px;background:var(--accent);margin-top:8px}
+.feats h3{font-size:1.08rem;margin-bottom:4px}
+.feats p{font-size:.92rem;color:var(--text-mid)}
+
+/* ---- magazine grid ---- */
+.mg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:32px;align-items:center}
+
+/* ---- THETA: the crossing ---- */
+.theta-intro{grid-column:1 / span 5}
+.theta-intro p{color:oklch(0.88 0.02 232)}
+.theta-intro p + p{margin-top:14px}
+.theta-intro h2{margin-bottom:18px}
+.crossing{grid-column:6 / span 7;margin:0}
+#crossing{width:100%;height:auto;overflow:visible}
+.zone{fill:oklch(0.98 0.01 232/.05)} .zone-b{fill:oklch(0.825 0.051 212/.09)}
+.cell{fill:var(--blue)} .c-mid{fill:oklch(0.54 0.095 232.3)}
+.seam{stroke:oklch(1 0 0/.75);stroke-width:4;stroke-linecap:round;fill:none}
+.tfr path{stroke:var(--pale);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route{fill:none;stroke:oklch(1 0 0/.55);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+.vesicle{fill:oklch(0.296 0.047 231/.55);stroke:var(--pale);stroke-width:2;stroke-dasharray:4 5}
+.plaque path{stroke:var(--pale);stroke-width:3.4;stroke-linecap:round;fill:none}
+.motif-plaque{transform-box:fill-box;transform-origin:center;animation:plaque-clear 7.2s var(--ease) infinite;opacity:.6}
+@keyframes plaque-clear{0%,30%{opacity:1;transform:scale(1.12)} 75%,100%{opacity:.6;transform:scale(1)}}
+.ab .arm,.ab .stem{stroke:#fff;stroke-width:3.6;stroke-linecap:round;fill:none}
+.ab .mod{fill:var(--accent)}
+/* Base state = final position at the plaque; the keyframes run blood -> receptor -> vesicle -> brain. */
+.motif-ab{transform:translate(var(--fx),var(--fy));animation:ab-cross 7.2s cubic-bezier(.45,.05,.4,1) infinite}
+.a1{--fx:480px;--fy:288px} .a2{--fx:504px;--fy:312px;animation-delay:-2.4s} .a3{--fx:496px;--fy:276px;animation-delay:-4.8s}
+@keyframes ab-cross{
+  0%{transform:translate(38px,120px);opacity:0}
+  8%{opacity:1}
+  30%{transform:translate(212px,200px)}
+  42%{transform:translate(300px,206px)}
+  56%{transform:translate(388px,212px)}
+  82%{transform:translate(var(--fx),var(--fy));opacity:1}
+  100%{transform:translate(var(--fx),var(--fy));opacity:1}
+}
+.ab-still{opacity:.55}
+.cross-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px;font-size:.86rem;line-height:1.45;color:oklch(0.86 0.02 232)}
+.cross-steps li{border-top:2px solid var(--accent);padding-top:12px}
+.cross-steps .step-no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--field-ink);font:500 .7rem var(--mono);margin-right:8px;vertical-align:1px}
+.cross-steps b{color:#fff;font-weight:700;margin-right:4px}
+
+/* ---- pipeline + milestones (one data display) ---- */
+.pipe-intro{grid-column:1 / span 4;align-self:center}
+.pipe-intro h2{margin-bottom:16px}
+.pipe-intro p{color:var(--text-mid)}
+.poster{margin-top:22px;font-weight:600;font-size:.92rem}
+.poster a{color:var(--accent-ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.pipe{grid-column:5 / span 8;margin:0;background:var(--card);border:1px solid var(--tint-2);border-radius:14px;padding:clamp(18px,2.4vw,30px)}
+.pg-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,2.4fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.pg-head > span{font-size:.62rem!important}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stages span{padding-left:8px}
+.pg-head{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mid);padding-top:0}
+.pg-row b{display:block;color:var(--ink);font-size:.98rem}
+.pg-row small{display:block;font-size:.76rem;color:var(--text-mid);line-height:1.35}
+.pg-row > span:nth-child(2){font-size:.86rem}
+.bar-cell{position:relative;height:30px;border-radius:15px;background:repeating-linear-gradient(90deg,var(--tint) 0 calc(33.333% - 1px),var(--tint-2) calc(33.333% - 1px) 33.333%)}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:15px;display:block}
+.b-lead{width:66.6%;background:linear-gradient(90deg,var(--blue),oklch(0.56 0.095 232.3))}
+.b-disc{width:28%;background:var(--pale)} .b-early{width:16%;background:var(--pale)}
+.tip{position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px oklch(0.748 0.116 179.3/.3)}
+.motif-tip{animation:tip-pulse 2.8s ease-in-out infinite}
+@keyframes tip-pulse{0%,100%{box-shadow:0 0 0 4px oklch(0.748 0.116 179.3/.3)} 50%{box-shadow:0 0 0 9px oklch(0.748 0.116 179.3/0)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.track{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;position:relative;padding-top:22px}
+.track::before{content:'';position:absolute;left:6px;right:6px;top:6px;height:2px;background:linear-gradient(90deg,var(--blue),var(--accent))}
+.track li{position:relative;font-size:.84rem;line-height:1.4;color:var(--text)}
+.track li::before{content:'';position:absolute;left:0;top:-22px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--blue)}
+.track li.key::before{background:var(--accent);border-color:var(--accent-ink)}
+.when{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:var(--accent-ink);margin-bottom:4px}
+.pipe figcaption{margin-top:20px;font-size:.74rem;color:var(--text-mid);line-height:1.5}
+
+/* ---- financing ---- */
+.sec-dark .field-turq,.sec-dark .field-turq .mega,.financing .field-turq .half-in p{color:var(--field-ink)}
+.financing .half-in p{color:oklch(0.88 0.02 232)}
+.financing .half-in b{color:#fff}
+
+/* ---- team ---- */
+.team-intro{grid-column:1 / span 4;align-self:start}
+.team-intro h2{margin-bottom:22px}
+.pull{border-top:3px solid var(--accent);padding-top:18px}
+.pull p{font-family:var(--serif);font-weight:500;font-size:1.22rem;line-height:1.4;color:var(--ink)}
+.pull .cite{margin-top:12px;font-size:.8rem;color:var(--text-mid)}
+.people{grid-column:5 / span 8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-self:start}
+.person{background:var(--card);border:1px solid var(--tint-2);border-radius:14px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.person:hover{transform:translateY(-3px);box-shadow:0 14px 30px oklch(0.3 0.04 232/.1)}
+.person img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 20%}
+.person h3{font-size:.98rem;padding:14px 14px 2px}
+.person p{font-size:.8rem;line-height:1.4;color:var(--text-mid);padding:0 14px 16px}
+.board{grid-column:1 / -1;font-size:.86rem;color:var(--text-mid);border-top:1px solid var(--line);padding-top:16px;max-width:none}
+
+/* ---- investors ---- */
+.eyebrow.on-field{color:#fff} .eyebrow.on-field::before{background:var(--accent)}
+.inv-field h2{color:#fff}
+.actions{list-style:none;margin-top:22px;border-top:1px solid oklch(1 0 0/.3)}
+.actions a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;border-bottom:1px solid oklch(1 0 0/.3);font-weight:600;color:#fff;transition:padding .25s var(--ease),color .2s}
+.actions a:hover{padding-left:8px;color:var(--accent-lt)}
+.actions .arw{font-family:var(--mono)}
+.contact{margin-top:22px;font-size:.86rem;color:oklch(0.95 0.02 232)}
+.contact a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.news-h{font-size:1.3rem;margin-bottom:12px}
+.news{list-style:none;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.news time{font-family:var(--mono);font-size:.7rem;color:var(--text-mid);padding-top:3px}
+.news a{font-weight:600;font-size:.92rem;line-height:1.4;color:var(--ink);transition:color .2s}
+.news a:hover{color:var(--accent-ink)}
+.fin-sum{margin-top:22px;border:1px solid var(--tint-2);border-radius:12px;background:var(--card)}
+.fin-sum summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:12px 18px;font-weight:600;color:var(--accent-ink)}
+.fin-sum .table-scroll{margin:0 14px;border-radius:8px}
+.fin-sum table.fin{min-width:420px}
+.fin-note{font-size:.8rem;color:var(--text-mid);padding:14px 18px 18px}
+.fin-note a{color:var(--accent-ink);text-decoration:underline}
+
+/* ---- footer ---- */
+footer{background:var(--deep-2)}
+.foot-brand{margin:0} .foot-mark{height:40px;width:auto}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-bottom:28px;border-bottom:1px solid var(--line-d)}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;font-size:.86rem}
+.footer-links a{color:oklch(0.9 0.02 232);text-decoration:underline;text-underline-offset:3px;text-decoration-color:oklch(1 0 0/.3)}
+.sources-wrap{padding-top:26px}
+.sources-h{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:oklch(0.86 0.02 232);margin-bottom:10px}
+.sources{padding-left:20px;font-size:.76rem;line-height:1.6;color:oklch(0.78 0.015 232);max-width:110ch}
+.sources li{padding:3px 0;scroll-margin-top:96px}
+.sources a{color:oklch(0.92 0.03 212);text-decoration:underline;text-underline-offset:2px}
+.sources li:target{background:oklch(0.748 0.116 179.3/.14);outline:1px solid oklch(0.748 0.116 179.3/.4);border-radius:4px}
+
+/* ---- responsive ---- */
+@media (max-width:1100px){
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .person img{aspect-ratio:1/1}
+}
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  .split.flip > .half:first-child{order:0}
+  .half{padding:clamp(48px,10vw,72px) 22px}
+  .hero-field{min-height:340px}
+  .tiles{width:min(44%,190px);right:-3%;top:-5%}
+  .hero-field .field-in{padding-top:120px}
+  .pg-head .stages{display:none}
+  .mol{min-height:300px;padding:40px 22px 70px}
+  .mol img{width:min(70%,300px)}
+  .mol figcaption,.split.flip .mol figcaption{padding:12px 22px}
+  .mg{grid-template-columns:minmax(0,1fr)}
+  .theta-intro,.crossing,.pipe-intro,.pipe,.team-intro,.people{grid-column:1 / -1}
+  .proofs{grid-template-columns:minmax(0,1fr)}
+  .proofs li,.proofs li + li{padding:14px 0;border-left:none;border-bottom:1px solid var(--tint-2)}
+  .cross-steps{grid-template-columns:minmax(0,1fr)}
+  .track{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:28px;gap:18px}
+  .track::before{left:6px;right:auto;top:6px;bottom:6px;width:2px;height:auto;background:linear-gradient(180deg,var(--blue),var(--accent))}
+  .track li::before{left:-28px;top:2px}
+  .pg-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pg-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .bar-cell{grid-column:1 / -1}
+  .news li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media (max-width:480px){ .people{gap:12px} .person h3{font-size:.9rem;padding:12px 12px 2px} .person p{padding:0 12px 14px} }
+@media print{ .field-blue,.field-turq,.field-pale{background-color:#fff!important;color:#000!important} .field-blue *,.field-turq *,.field-pale *{color:#000!important} }
+
+.field-rule b{white-space:nowrap}
+/* mc:surface */
+/* ===== Surface system: the logomark's tile seams, printed at three polarities (ir-build.md 5a) =====
+   Derived from the signature: the mark is four rounded tiles split by white seams, and the crossing
+   draws the barrier as those tiles. White stock gets a pale-blue head wash (no ruling: split bands).
+   Tinted stock gets BLIND WHITE seams on a 96px tile module (the polarity flip: white lifts contrast
+   on a tint). Dark stock gets the same seams in negative at .05 alpha. Colour fields carry ONE seam
+   arc, the mark's curve at band scale. Layer order on light stock: washes FIRST (on top), seams LAST
+   (under). Do not reorder these to fix the order. */
+:root{
+  --blind:      oklch(1 0 0 / 0.55);
+  --sheet-neg:  oklch(0.98 0.011 232.3 / 0.05);
+  --tile:       96px;
+}
+/* white stock: pale-blue head wash from the real #a0cfd9 */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to bottom, oklch(0.825 0.051 212.1 / .16) 0, oklch(0.99 0.004 232.3 / 0) 260px),
+    radial-gradient(60% 40% at 100% 0%, oklch(0.825 0.051 212.1 / .14) 0, oklch(0.825 0.051 212.1 / 0) 70%);
+  background-repeat:no-repeat;
+}
+/* tinted stock: blind white tile seams, faded under a top wash */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    linear-gradient(to bottom, var(--tint) 0, oklch(0.965 0.02 232.3 / 0) 180px),
+    linear-gradient(90deg, var(--blind) 0 2px, oklch(1 0 0 / 0) 2px),
+    linear-gradient(0deg, var(--blind) 0 2px, oklch(1 0 0 / 0) 2px);
+  background-size:auto, var(--tile) var(--tile), var(--tile) var(--tile);
+  background-position:0 0, calc(50% + 1px) 0, 0 0;
+}
+/* dark stock (#103140): the same seams in negative, a blue bloom behind the crossing */
+.sec-dark{
+  background-color:var(--deep);
+  background-image:
+    radial-gradient(55% 70% at 72% 50%, oklch(0.484 0.093 232.3 / .32) 0, oklch(0.484 0.093 232.3 / 0) 70%),
+    linear-gradient(90deg, var(--sheet-neg) 0 1px, oklch(1 0 0 / 0) 1px),
+    linear-gradient(0deg, var(--sheet-neg) 0 1px, oklch(1 0 0 / 0) 1px);
+  background-size:auto, var(--tile) var(--tile), var(--tile) var(--tile);
+  background-position:0 0, calc(50% + .5px) 0, 0 0;
+}
+/* blue field: one white seam arc, the mark's curve at band scale, plus a lift toward the seam */
+.field-blue{
+  background-image:
+    radial-gradient(140% 120% at -10% 115%, oklch(1 0 0 / 0) 0 58%, oklch(1 0 0 / .10) 58% calc(58% + 3px), oklch(1 0 0 / 0) calc(58% + 3px)),
+    linear-gradient(160deg, var(--blue) 0, oklch(0.44 0.09 232.3) 55%, oklch(0.38 0.08 232.3) 100%);
+}
+/* turquoise field: the same arc in dark blue ink */
+.field-turq{
+  background-image:
+    radial-gradient(140% 120% at 110% -15%, oklch(0.296 0.047 231 / 0) 0 60%, oklch(0.296 0.047 231 / .14) 60% calc(60% + 3px), oklch(0.296 0.047 231 / 0) calc(60% + 3px)),
+    linear-gradient(200deg, oklch(0.79 0.11 179.3) 0, var(--accent) 60%);
+}
+/* pale field: a soft white lift behind the molecule */
+.field-pale{
+  background-image:
+    radial-gradient(50% 50% at 50% 46%, oklch(1 0 0 / .45) 0, oklch(1 0 0 / 0) 70%),
+    linear-gradient(180deg, oklch(0.85 0.045 212.1) 0, var(--pale) 100%);
+}
+.table-scroll{background:var(--card)}   /* table cells are transparent; never paint a band behind data */
+.pipe{background-color:var(--card)}      /* no pattern behind the pipeline */
+@media print{ .sec-white,.sec-tint,.sec-dark,.field-blue,.field-turq,.field-pale{background-image:none} }
+@media (forced-colors:active){ /* background-image dropped: bands fall back to background-color, text to system colours */ .field-blue,.field-turq,.field-pale{forced-color-adjust:auto} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Korsana Biosciences, Inc. Official investor relations: <a href="https://investors.korsana.com/" target="_blank" rel="noopener">investors.korsana.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.svg" alt="Korsana Biosciences" width="186" height="40"></span><span class="nav-tick">Nasdaq: KRSA</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#krsa-028">KRSA-028</a></li>
+        <li><a href="#theta">THETA</a></li>
+        <li><a href="#pipeline">Milestones</a></li>
+        <li><a href="#financing">Financing</a></li>
+        <li><a href="#team">Leadership</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001755237&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://investors.korsana.com/static-files/43b0042d-2fc7-4a2d-b82f-9b29b872d278" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="split hero sec-tint" aria-labelledby="hero-h">
+  <div class="half hero-copy">
+    <div class="half-in">
+      <p class="eyebrow">Raising expectations · Nasdaq: KRSA</p>
+      <h1 id="hero-h">A next-generation shuttled antibody for Alzheimer&rsquo;s disease.</h1>
+      <p class="lead">Korsana is building KRSA-028 on Therapeutic Targeting (THETA&trade;), a brain-shuttle technology developed in partnership with Paragon Therapeutics and designed to enable dramatically higher drug concentrations in the brain.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://investors.korsana.com/static-files/43b0042d-2fc7-4a2d-b82f-9b29b872d278" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="https://investors.korsana.com/news-releases/news-release-details/korsana-biosciences-reports-third-quarter-2026-financial-results?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=korsana-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </div>
+      <ul class="proofs">
+        <li><b>$380M</b> private placement closed September 8, 2026<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></li>
+        <li><b>Mid-2027</b> Phase 1 healthy-volunteer data expected<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></li>
+        <li><b>Paragon</b> THETA developed in partnership with Paragon Therapeutics<sup class="fn"><a href="#fn-1">1</a></sup></li>
+      </ul>
+    </div>
+  </div>
+  <div class="half field-blue hero-field">
+    <svg id="hero-motif" class="tiles" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <path class="motif-tile t1" d="M26.2 18.75C30.45 19.28 34.78 19.39 39.14 19.12V4.85C39.14 2.45 37.2 .53 34.84 .53H32.15L12.91 15.89C17.38 17.25 21.82 18.21 26.23 18.75Z"/>
+      <path class="motif-tile t2" d="M26.92 .53H4.65C2.26 .53 .35 2.45 .35 4.85V21.73L26.92 .53Z"/>
+      <path class="motif-tile t3" d="M31.49 22.08C28.14 21.92 24.84 21.55 21.63 20.99C20.67 24.64 19.53 28.53 18.2 32.67C17.48 34.88 16.74 37.15 15.94 39.47H34.86C37.25 39.47 39.17 37.52 39.17 35.15V22.05C36.56 22.19 34.01 22.19 31.49 22.05Z"/>
+      <path class="motif-tile t4" d="M15.33 31.41C16.5 27.68 17.56 24 18.52 20.35C17.11 20.05 15.7 19.71 14.3 19.31C12.89 18.93 11.53 18.51 10.2 18.03L.35 25.92V35.15C.35 37.55 2.28 39.47 4.65 39.47H12.62C13.58 36.77 14.48 34.08 15.3 31.41Z"/>
+    </svg>
+    <div class="half-in field-in">
+      <p class="field-label">Cash and cash equivalents · September 30, 2026</p>
+      <p class="mega">$456.2M<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      <p class="field-rule">Expected to fund operations <b>into 2029</b>.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="krsa-028" class="split flip sec-white" aria-labelledby="krsa-h">
+  <figure class="half field-pale mol">
+    <img src="img/krsa-028.png" width="540" height="451" alt="Schematic of KRSA-028: an antibody with two binding arms and a tethered THETA shuttle module shown in turquoise" loading="lazy">
+    <figcaption>KRSA-028 schematic, as shown on korsana.com. Turquoise: the THETA module that binds transferrin receptor 1.</figcaption>
+  </figure>
+  <div class="half">
+    <div class="half-in">
+      <p class="eyebrow">Lead program · KRSA-028</p>
+      <h2 id="krsa-h">A clinically studied target, engineered for the brain and for the patient.</h2>
+      <p>The number of Americans living with Alzheimer&rsquo;s disease is projected to reach around 13 million by 2050, nearly double today. Only two new disease-modifying therapies have been approved since 2003, and treatment carries a high burden of care from frequent intravenous infusions and MRI imaging.<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup> KRSA-028 is designed to address each of those limits.</p>
+      <ol class="feats">
+        <li><span class="no">01</span><div><h3>Proven mechanism of action</h3><p>Binds the pyroglutamate forms of amyloid beta that are enriched in plaques, an epitope that antibodies have shown in clinical trials to clear plaque and slow disease progression.<sup class="fn"><a href="#fn-4">4</a></sup></p></div></li>
+        <li><span class="no">02</span><div><h3>THETA brain shuttling</h3><p>Targets transferrin receptor 1 (TfR1) to reach the brain and bypass perivascular spaces around the choroid plexus, designed to reduce the risk of amyloid-related imaging abnormalities (ARIA).<sup class="fn"><a href="#fn-4">4</a></sup></p></div></li>
+        <li><span class="no">03</span><div><h3>Proprietary Fc engineering</h3><p>Selective effector function modulation to preserve plaque clearance while avoiding deleterious immune activation, with half-life extension to reduce dose and dosing frequency.<sup class="fn"><a href="#fn-4">4</a></sup></p></div></li>
+        <li><span class="no">04</span><div><h3>Subcutaneous delivery</h3><p>Optimized for a low-volume subcutaneous formulation, designed to remove the need for high-dose infusions and infusion-center visits.<sup class="fn"><a href="#fn-4">4</a></sup><sup class="fn sep"><a href="#fn-5" id="fr-5">5</a></sup></p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="theta" class="sec-dark theta" aria-labelledby="theta-h">
+  <div class="wrap mg">
+    <div class="theta-intro reveal">
+      <p class="eyebrow">Platform · THETA&trade;</p>
+      <h2 id="theta-h">Carrying antibodies across the blood-brain barrier.</h2>
+      <p>The blood-brain barrier restricts the entry of large molecules into the central nervous system, keeping many potential therapeutics from their targets. Transferrin receptor shuttling is an established approach to deliver large-molecule drugs across it.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p>
+      <p>THETA builds on that biology with precision antibody engineering, designed to overcome the limitations of earlier shuttle technologies.<sup class="fn"><a href="#fn-6">6</a></sup></p>
+    </div>
+    <figure class="crossing reveal" style="--d:.1s">
+      <svg id="crossing" viewBox="0 0 600 400" role="img" aria-labelledby="cross-t">
+        <title id="cross-t">Diagram: a THETA-shuttled antibody binds transferrin receptor 1 on the blood side of a brain capillary cell, crosses the cell inside a vesicle, and is released into the brain, where it binds amyloid plaque.</title>
+        <rect class="zone" x="0" y="0" width="200" height="400" rx="18"/>
+        <rect class="zone zone-b" x="400" y="0" width="200" height="400" rx="18"/>
+        <rect class="cell" x="228" y="10" width="144" height="118" rx="16"/>
+        <rect class="cell c-mid" x="228" y="140" width="144" height="120" rx="16"/>
+        <rect class="cell" x="228" y="272" width="144" height="118" rx="16"/>
+        <path class="seam" d="M226 134h148M226 266h148"/>
+        <g class="tfr">
+          <path d="M228 72h-12m-6 -8l6 8l-6 8M228 200h-12m-6 -8l6 8l-6 8M228 330h-12m-6 -8l6 8l-6 8"/>
+          <path d="M372 72h12m6 -8l-6 8l6 8M372 212h12m6 -8l-6 8l6 8M372 330h12m6 -8l-6 8l6 8"/>
+        </g>
+        <path class="route" d="M38 120C110 120 150 196 214 200C262 203 270 206 300 206C332 206 344 214 386 212C440 210 466 262 492 292"/>
+        <circle class="vesicle" cx="300" cy="206" r="26"/>
+        <g class="plaque motif-plaque">
+          <path d="M470 300l14-10M478 314l20-6M492 284l4 22M500 300l16 8M486 296l-14 18M506 286l10-12M462 290l12 6M494 318l14 10M512 304l6-16M476 278l10 10"/>
+        </g>
+        <g class="abs">
+          <g class="ab motif-ab a1"><path class="arm" d="M-3 0l-9-11M3 0l9-11"/><path class="stem" d="M0 0v11"/><rect class="mod" x="5" y="6" width="8" height="8" rx="2"/></g>
+          <g class="ab motif-ab a2"><path class="arm" d="M-3 0l-9-11M3 0l9-11"/><path class="stem" d="M0 0v11"/><rect class="mod" x="5" y="6" width="8" height="8" rx="2"/></g>
+          <g class="ab motif-ab a3"><path class="arm" d="M-3 0l-9-11M3 0l9-11"/><path class="stem" d="M0 0v11"/><rect class="mod" x="5" y="6" width="8" height="8" rx="2"/></g>
+        </g>
+        <g class="ab ab-still" transform="translate(84 260)"><path class="arm" d="M-3 0l-9-11M3 0l9-11"/><path class="stem" d="M0 0v11"/><rect class="mod" x="5" y="6" width="8" height="8" rx="2"/></g>
+        <g class="ab ab-still" transform="translate(130 330)"><path class="arm" d="M-3 0l-9-11M3 0l9-11"/><path class="stem" d="M0 0v11"/><rect class="mod" x="5" y="6" width="8" height="8" rx="2"/></g>
+      </svg>
+      <ol class="cross-steps">
+        <li><span class="step-no">1</span><b>Blood</b> The THETA module binds transferrin receptor 1 on the cells lining brain capillaries.</li>
+        <li><span class="step-no">2</span><b>Barrier</b> Receptor-mediated transcytosis carries the antibody through the cell.<sup class="fn"><a href="#fn-5">5</a></sup></li>
+        <li><span class="step-no">3</span><b>Brain</b> KRSA-028 binds pyroglutamate amyloid beta in plaques to support clearance.<sup class="fn"><a href="#fn-4">4</a></sup></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<section id="pipeline" class="sec-tint pipeline" aria-labelledby="pipe-h">
+  <div class="wrap mg">
+    <div class="pipe-intro reveal">
+      <p class="eyebrow">Pipeline and milestones</p>
+      <h2 id="pipe-h">A dated path into the clinic.</h2>
+      <p>KRSA-028 is in clinical trial-enabling studies. Korsana plans to file to begin human trials by the end of 2026, with healthy-volunteer data expected in mid-2027.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      <p class="poster"><a href="https://korsana.com/wp-content/uploads/2026/11/CTAD-2026-Poster_P338_Reyes.pdf" target="_blank" rel="noopener">First preclinical poster: CTAD 2026 poster P338, Nov 18, 2026 <span class="arw" aria-hidden="true">&rarr;</span></a><sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></p>
+    </div>
+    <figure class="pipe reveal" style="--d:.1s" data-viz aria-labelledby="pipe-cap">
+      <div class="pipe-grid" role="table" aria-label="Korsana research and development pipeline">
+        <div class="pg-row pg-head" role="row"><span role="columnheader">Program</span><span role="columnheader">Indication</span><span role="columnheader" class="stages"><span>Discovery</span><span>IND-enabling</span><span>Clinical</span></span></div>
+        <div class="pg-row lead-row" role="row"><span role="cell"><b>KRSA-028</b><small>Anti-3pE amyloid beta mAb, THETA-enabled</small></span><span role="cell">Alzheimer&rsquo;s disease</span><span role="cell" class="bar-cell"><i class="bar b-lead"><i class="tip motif-tip"></i></i><span class="sr">Stage: IND-enabling</span></span></div>
+        <div class="pg-row" role="row"><span role="cell"><b>Undisclosed</b><small>THETA-enabled program</small></span><span role="cell">Undisclosed</span><span role="cell" class="bar-cell"><i class="bar b-disc"></i><span class="sr">Stage: Discovery</span></span></div>
+        <div class="pg-row" role="row"><span role="cell"><b>Undisclosed</b><small>THETA-enabled program</small></span><span role="cell">Undisclosed</span><span role="cell" class="bar-cell"><i class="bar b-early"></i><span class="sr">Stage: Discovery</span></span></div>
+      </div>
+      <ol class="track" aria-label="Expected KRSA-028 milestones">
+        <li><span class="when">By end of 2026</span>Clinical trial filing in Australia or New Zealand</li>
+        <li><span class="when">1Q 2027</span>U.S. IND application</li>
+        <li class="key"><span class="when">Mid-2027</span>Phase 1 healthy-volunteer pharmacokinetic data</li>
+        <li><span class="when">YE 2027 or 1Q 2028</span>Interim proof-of-concept data in Alzheimer&rsquo;s patients</li>
+      </ol>
+      <figcaption id="pipe-cap">Stage per the company overview (March 2026), which shows IND-enabling, and the Form 10-Q (clinical trial-enabling activities); the korsana.com pipeline graphic shows discovery; milestones are the company&rsquo;s expected timing as of its Form 10-Q filed Nov 5, 2026. 3pE: pyroglutamate amyloid beta.<sup class="fn"><a href="#fn-5">5</a></sup><sup class="fn sep"><a href="#fn-2">2</a></sup></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="financing" class="split sec-dark financing" aria-labelledby="fin-h">
+  <div class="half field-turq">
+    <div class="half-in field-in">
+      <p class="field-label">Private placement · closed September 8, 2026</p>
+      <p class="mega">$380M<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <p class="field-rule">Gross proceeds, closed with the merger with Cyclerion Therapeutics. Korsana began trading on Nasdaq as KRSA on September 9, 2026.<sup class="fn"><a href="#fn-3">3</a></sup><sup class="fn sep"><a href="#fn-2">2</a></sup></p>
+    </div>
+  </div>
+  <div class="half">
+    <div class="half-in reveal">
+      <p class="eyebrow">Financing</p>
+      <h2 id="fin-h">Backed by a syndicate of leading investors.</h2>
+      <p>The financing was led by <b>Fairmount</b> and <b>Venrock Healthcare Capital Partners</b>, with participation from General Atlantic, TCGX, Forbion, Wellington Management, Commodore Capital, RA Capital Management, RTW Investments, Vivo Capital, Janus Henderson Investors, Foresite Capital, J.P. Morgan Life Sciences Private Capital, SR One, Sanofi Ventures, Kalehua Capital, Spruce Street Capital and other investment management firms.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <p>Korsana is the seventh company to launch with assets discovered and developed by Paragon Therapeutics.<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup> After closing, about 55.1 million shares of common stock and equivalents were outstanding, including pre-funded warrants and Series B convertible preferred stock and excluding shares underlying equity awards.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sec-white team" aria-labelledby="team-h">
+  <div class="wrap mg">
+    <div class="team-intro reveal">
+      <p class="eyebrow">Leadership</p>
+      <h2 id="team-h">A team with a track record of building and scaling biotech companies.</h2>
+      <blockquote class="pull">
+        <p>&ldquo;The third quarter was transformative for Korsana, providing us with the financial resources and experienced leadership team to execute our strategy.&rdquo;</p>
+        <p class="cite">Jonathan Violin, Ph.D., President and CEO, Nov 5, 2026<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      </blockquote>
+    </div>
+    <div class="people">
+      <article class="person reveal"><img src="img/jonathan-violin.jpg" width="600" height="600" alt="Jonathan Violin" loading="lazy"><h3>Jonathan Violin, Ph.D.</h3><p>President and Chief Executive Officer. Prior CEO roles at Viridian, Dianthus and Quellis.<sup class="fn"><a href="#fn-5">5</a></sup></p></article>
+      <article class="person reveal" style="--d:.06s"><img src="img/mark-vignola.jpg" width="600" height="600" alt="Mark Vignola" loading="lazy"><h3>Mark Vignola, Ph.D.</h3><p>Chief Financial Officer<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup><sup class="fn sep"><a href="#fn-1">1</a></sup></p></article>
+      <article class="person reveal" style="--d:.12s"><img src="img/matthew-leoni.jpg" width="600" height="600" alt="Matthew Leoni" loading="lazy"><h3>Matthew Leoni, M.D.</h3><p>Chief Medical Officer<sup class="fn"><a href="#fn-9">9</a></sup><sup class="fn sep"><a href="#fn-1">1</a></sup></p></article>
+      <article class="person reveal" style="--d:.18s"><img src="img/gan-wei.jpg" width="600" height="600" alt="Gan Wei" loading="lazy"><h3>Gan Wei, Ph.D.</h3><p>Chief Technology Officer<sup class="fn"><a href="#fn-9">9</a></sup><sup class="fn sep"><a href="#fn-1">1</a></sup></p></article>
+      <p class="board">Board of Directors: Tomas Kiselak (Chairman, Fairmount), Michelle Pernice (Fairmount), Andrew Gottesdiener and Nimish Shah (Venrock), Heidi Henson (Chair of the Audit Committee) and Jonathan Violin.<sup class="fn"><a href="#fn-9">9</a></sup><sup class="fn sep"><a href="#fn-1">1</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="investors" class="split sec-tint investors" aria-labelledby="inv-h">
+  <div class="half field-blue inv-field">
+    <div class="half-in field-in">
+      <p class="eyebrow on-field">Investor information</p>
+      <h2 id="inv-h">Follow Korsana into the clinic.</h2>
+      <ul class="actions">
+        <li><a href="https://investors.korsana.com/static-files/43b0042d-2fc7-4a2d-b82f-9b29b872d278" target="_blank" rel="noopener"><span>View Investor Presentation</span><span class="arw" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="https://investors.korsana.com/news-releases/news-release-details/korsana-biosciences-reports-third-quarter-2026-financial-results?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=korsana-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><span>Explore Quarterly Results</span><span class="arw" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001755237&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener"><span>SEC filings on EDGAR</span><span class="arw" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="https://investors.korsana.com/shareholder-services/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=korsana-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener"><span>Sign up for investor email alerts</span><span class="arw" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+      <p class="contact">Investor contact: Eva Stroynowski, VP, Investor Relations · <a href="mailto:IR@korsana.com">IR@korsana.com</a><sup class="fn"><a href="#fn-1">1</a></sup><sup class="fn sep"><a href="#fn-9">9</a></sup></p>
+    </div>
+  </div>
+  <div class="half">
+    <div class="half-in">
+      <h3 class="news-h">Latest news</h3>
+      <ol class="news">
+        <li><time datetime="2026-11-05">Nov 5, 2026</time><a href="https://investors.korsana.com/news-releases/news-release-details/korsana-biosciences-reports-third-quarter-2026-financial-results" target="_blank" rel="noopener">Korsana Biosciences Reports Third Quarter 2026 Financial Results and Provides Corporate Update</a></li>
+        <li><time datetime="2026-11-02">Nov 2, 2026</time><a href="https://investors.korsana.com/news-releases/news-release-details/korsana-biosciences-participate-upcoming-investor-conferences" target="_blank" rel="noopener">Korsana Biosciences to Participate in Upcoming Investor Conferences</a></li>
+        <li><time datetime="2026-09-08">Sep 8, 2026</time><a href="https://investors.korsana.com/news-releases/news-release-details/korsana-biosciences-completes-closing-merger-cyclerion" target="_blank" rel="noopener">Korsana Biosciences Completes Closing of Merger with Cyclerion Therapeutics and Previously Announced Private Placement of $380 Million</a></li>
+        <li><time datetime="2026-08-03">Aug 3, 2026</time><a href="https://investors.korsana.com/news-events/news-releases" target="_blank" rel="noopener">Korsana Biosciences Strengthens Leadership with Executive and Board Appointments to Support Next Phase of Growth</a></li>
+        <li><time datetime="2026-04-01">Apr 1, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/0001193125-26-137909-index.htm" target="_blank" rel="noopener">Cyclerion Therapeutics and Korsana Biosciences Announce Merger Agreement</a></li>
+      </ol>
+      <details class="fin-sum">
+        <summary>Third-quarter 2026 financial summary</summary>
+        <div class="table-scroll">
+          <table class="fin">
+            <caption>Korsana Biosciences, three months ended September 30 (unaudited, USD)</caption>
+            <thead><tr><th scope="col">Line item</th><th scope="col" class="num">Q3 2026</th><th scope="col" class="num">Q3 2025</th></tr></thead>
+            <tbody>
+              <tr><td>Research and development</td><td class="num">$42.1M</td><td class="num">$20.5M</td></tr>
+              <tr><td>General and administrative</td><td class="num">$6.1M</td><td class="num">$1.5M</td></tr>
+              <tr><td>Net loss</td><td class="num">($46.4M)</td><td class="num">($21.7M)</td></tr>
+              <tr><td>Cash and cash equivalents, Sep 30</td><td class="num">$456.2M</td><td class="num">n/a</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fin-note">Q3 2026 net loss includes $15.2 million of non-cash stock-based compensation.<sup class="fn"><a href="#fn-1">1</a></sup> Pre-merger Korsana is the accounting acquirer, so periods before September 8, 2026 are its own results. 45,541,358 shares of common stock were outstanding at September 30, 2026. On December 3, 2026 Korsana redomesticated from Massachusetts to the Cayman Islands; its shares now trade as ordinary shares, still as KRSA.<sup class="fn"><a href="#fn-10">10</a></sup> Full statements and notes: <a href="https://www.sec.gov/Archives/edgar/data/1755237/000119312526448636/0001193125-26-448636-index.htm" target="_blank" rel="noopener">Form 10-Q</a>.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <p class="foot-brand"><img class="foot-mark" src="img/logo-white.svg" width="193" height="42" alt="Korsana Biosciences"></p>
+  <p class="footer-links"><a href="https://investors.korsana.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=korsana-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001755237&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://www.sec.gov/Archives/edgar/data/1755237/000119312526448636/0001193125-26-448636-index.htm" target="_blank" rel="noopener">Form 10-Q, Sep 30, 2026</a><a href="https://korsana.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=korsana-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">korsana.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1">Press release dated Nov 5, 2026, <a href="https://investors.korsana.com/news-releases/news-release-details/korsana-biosciences-reports-third-quarter-2026-financial-results" target="_blank" rel="noopener">&ldquo;Korsana Biosciences Reports Third Quarter 2026 Financial Results and Provides Corporate Update&rdquo;</a>, furnished as Exhibit 99.1 to the <a href="https://www.sec.gov/Archives/edgar/data/1755237/000119312526448535/0001193125-26-448535-index.htm" target="_blank" rel="noopener">Form 8-K of Nov 5, 2026</a>: company description and THETA, cash runway into 2029, stock-based compensation, the CEO quote, IR contact</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1755237/000119312526448636/0001193125-26-448636-index.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a>, filed Nov 5, 2026: cash and cash equivalents, runway, planned CTN/CTA, IND and data timing, statement of operations, shares outstanding, reverse recapitalization accounting</li>
+  <li id="fn-3">Press release dated Sep 8, 2026, <a href="https://investors.korsana.com/news-releases/news-release-details/korsana-biosciences-completes-closing-merger-cyclerion" target="_blank" rel="noopener">&ldquo;Korsana Biosciences Completes Closing of Merger with Cyclerion Therapeutics and Previously Announced Private Placement of $380 Million&rdquo;</a>, filed as Exhibit 99.1 to the <a href="https://www.sec.gov/Archives/edgar/data/1755237/000119312526389318/0001193125-26-389318-index.htm" target="_blank" rel="noopener">Form 8-K of Sep 11, 2026</a>: the financing, its investors, Nasdaq trading date, shares and equivalents outstanding</li>
+  <li id="fn-4"><a href="https://korsana.com/pipeline/" target="_blank" rel="noopener">korsana.com Pipeline page</a>, captured Dec 8, 2026: KRSA-028 design features, the Alzheimer&rsquo;s disease population projection and treatment burden</li>
+  <li id="fn-5">&ldquo;Korsana Biosciences Overview,&rdquo; March 2026, filed as Exhibit 99.2 to the <a href="https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/0001193125-26-137909-index.htm" target="_blank" rel="noopener">Form 8-K of Apr 1, 2026</a>: shuttle mechanism, subcutaneous autoinjector design goal, IND-enabling stage, CEO background</li>
+  <li id="fn-6"><a href="https://korsana.com/platform/" target="_blank" rel="noopener">korsana.com Platform page</a>, captured Dec 8, 2026: the blood-brain barrier, transferrin receptor shuttling, THETA</li>
+  <li id="fn-7"><a href="https://korsana.com/wp-content/uploads/2026/11/CTAD-2026-Poster_P338_Reyes.pdf" target="_blank" rel="noopener">&ldquo;Design and characterization of KRSA-028, a novel bispecific antibody targeting amyloid beta and transferrin receptor with selective effector function modulation&rdquo;</a>, poster P338, Clinical Trials on Alzheimer&rsquo;s Disease (CTAD) 2026, Nov 18, 2026</li>
+  <li id="fn-8">Press release dated Apr 1, 2026, &ldquo;Cyclerion Therapeutics and Korsana Biosciences Announce Merger Agreement,&rdquo; filed as Exhibit 99.1 to the <a href="https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/0001193125-26-137909-index.htm" target="_blank" rel="noopener">Form 8-K of Apr 1, 2026</a>: Paragon Therapeutics origin</li>
+  <li id="fn-9"><a href="https://korsana.com/about/" target="_blank" rel="noopener">korsana.com About page</a>, captured Dec 8, 2026: leadership team, titles and Board of Directors</li>
+  <li id="fn-10"><a href="https://www.sec.gov/Archives/edgar/data/1755237/000119312526488341/0001193125-26-488341-index.htm" target="_blank" rel="noopener">Form 8-K of Dec 4, 2026</a>: redomestication to a Cayman Islands exempted company and trading of ordinary shares under the KRSA symbol</li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Korsana Biosciences investor relations website. It is not affiliated with, endorsed by, or maintained by Korsana Biosciences, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://investors.korsana.com/">investors.korsana.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's need to raise additional capital in the future; its status as a preclinical-stage company that has not initiated, conducted or completed any clinical trial and has never generated revenue from product sales; the timing of its planned clinical trial filings for KRSA-028 in Australia or New Zealand and the United States and of its expected healthy-volunteer and proof-of-concept data; whether the brain penetration of the THETA platform observed in mice and non-human primates translates to humans; its dependence on KRSA-028 and on Paragon Therapeutics and other third parties; competition from approved and late-stage anti-amyloid therapies; regulatory approval; protection of its intellectual property; and dilution from future financings. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Korsana Biosciences' quarterly report on Form 10-Q for the quarter ended September 30, 2026, its press releases through November 5, 2026, its March 2026 company overview filed with the SEC, and korsana.com as captured on December 8, 2026.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+<script>
+(function(){
+  // Pause the signature drawing off-screen and in hidden tabs (the hero motif is handled by motion.js).
+  var c=document.getElementById('crossing');
+  if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var vis=false;function set(){c.classList.toggle('paused',!vis||document.hidden)}
+  new IntersectionObserver(function(en){en.forEach(function(e){vis=e.isIntersecting});set()},{threshold:0}).observe(c);
+  document.addEventListener('visibilitychange',set);set();
+})();
+</script>
+</body>
+</html>
